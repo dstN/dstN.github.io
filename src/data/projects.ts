@@ -271,7 +271,7 @@ export const projects: Project[] = [
     pitch: "Scans Spotify playlists and surfaces documented controversies about the artists, with verified sources.",
     proof: "Gemini handles both live web research and cost-efficient batch processing across many artists at once.",
     stack: ["Svelte 5", "FastAPI", "SQLAlchemy 2.0", "Google Gemini"],
-    links: { source: "https://github.com/dstN/spotifyscandals" },
+    links: { source: "https://github.com/dstN/spotifyscandals/tree/refactor" },
   },
   {
     slug: "mainstreet40",
