@@ -873,9 +873,20 @@ html.light .work-snippet .astro-code span {
 
 .studio-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: var(--s-lg);
   flex-wrap: wrap;
+}
+
+.studio-mark {
+  line-height: 0;
+  color: var(--ink-strong);
+
+  & svg {
+    display: block;
+    height: clamp(2.75rem, 6vw, 3.5rem);
+    width: auto;
+  }
 }
 
 .studio-say {

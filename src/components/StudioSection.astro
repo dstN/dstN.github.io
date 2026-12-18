@@ -2,7 +2,12 @@
 /**
  * rntm, the part-time self-employment. Facts and wording follow rntm.de
  * (repo dstN/rntm.de, src/config). Only what is live there is linked here.
+ *
+ * The mark is rntm's own small logo (rntm.de, src/assets/zeichen/mark-klein.svg),
+ * unchanged except that the letters take currentColor so they follow the theme.
+ * The three window colours are rntm's brand colours and stay as they are.
  */
+import mark from "../assets/rntm-mark.svg?raw";
 const fields = [
   {
     label: "Games",
@@ -31,7 +36,7 @@ const fields = [
 <section id="rntm" class="section">
   <div class="w-base">
     <div class="studio-head">
-      <h2>rntm</h2>
+      <h2 class="studio-mark" set:html={mark} />
       <p class="studio-say">spoken “runtime”</p>
     </div>
     <p class="studio-intro">
