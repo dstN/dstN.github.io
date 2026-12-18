@@ -1,0 +1,63 @@
+---
+/**
+ * rntm, the part-time self-employment. Facts and wording follow rntm.de
+ * (repo dstN/rntm.de, src/config). Only what is live there is linked here.
+ */
+const fields = [
+  {
+    label: "Games",
+    text: "Tower67 is a pixel-art tower-control game you can play by voice; the speech recognition runs in the browser. A free demo is playable, the full game is planned for Steam. EuroDraft, a football draft game, is live.",
+    links: [
+      { label: "tower67.rntm.de", href: "https://tower67.rntm.de" },
+      { label: "ed.rntm.de", href: "https://ed.rntm.de" },
+    ],
+  },
+  {
+    label: "Podcast",
+    text: "schlafcast reads classics of children's literature aloud in German, one chapter per episode.",
+    links: [{ label: "schlafcast.de", href: "https://schlafcast.de" }],
+  },
+  {
+    label: "Websites",
+    text: "Design and build for small and medium-sized businesses, as a static site or with WordPress. Every site is built to WCAG 2.2 AA, measured for load time and keeps fonts and scripts on its own server. Tresen, an ordering plugin for small restaurants, is in development with a public demo.",
+    links: [
+      { label: "rntm.de", href: "https://rntm.de" },
+      { label: "tresen.rntm.de", href: "https://tresen.rntm.de" },
+    ],
+  },
+];
+---
+
+<section id="rntm" class="section">
+  <div class="w-base">
+    <div class="studio-head">
+      <h2>rntm</h2>
+      <p class="studio-say">spoken “runtime”</p>
+    </div>
+    <p class="studio-intro">
+      rntm is my part-time self-employment, a one-person studio. It makes its
+      own games and a read-aloud podcast, and it builds websites for clients.
+      The site itself is in German.
+    </p>
+
+    <dl class="studio-fields">
+      {
+        fields.map((field) => (
+          <div class="studio-row">
+            <dt class="spec-label">{field.label}</dt>
+            <dd>
+              <p>{field.text}</p>
+              <p class="studio-links">
+                {field.links.map((link) => (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

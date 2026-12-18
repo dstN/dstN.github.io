@@ -869,6 +869,72 @@ html.light .work-snippet .astro-code span {
   border-radius: 100px;
 }
 
+/* ─── rntm (Studio): three fields as a ledger ─── */
+
+.studio-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-lg);
+  flex-wrap: wrap;
+}
+
+.studio-say {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.studio-intro {
+  margin-top: var(--s-lg);
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+.studio-fields {
+  margin-top: var(--s-2xl);
+}
+
+.studio-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--s-xl);
+  padding: var(--s-lg) 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+
+  &:first-child { border-top: 1px solid var(--rule); }
+
+  & dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    max-width: 62ch;
+  }
+
+  @media (max-width: 639px) {
+    grid-template-columns: 1fr;
+    gap: var(--s-xs);
+  }
+}
+
+.studio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-xs) var(--s-xl);
+  margin-top: var(--s-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  & a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s var(--ease);
+
+    &:hover,
+    &:focus-visible { text-decoration-color: var(--accent); }
+  }
+}
+
 /* ─── Stack (Skills): Spec sheet ─── */
 
 .spec-sheet {

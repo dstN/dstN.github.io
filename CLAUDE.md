@@ -8,14 +8,14 @@
 
 | Layer | Technology | Version | Notes |
 |:---|:---|:---|:---|
-| **Framework** | Astro | 6.4.x | Static output, zero-JS-by-default, Islands Architecture |
-| **Language** | TypeScript | 5.x | Strict Mode via Astro preset |
+| **Framework** | Astro | 7.4.x | Static output, zero-JS-by-default, Islands Architecture |
+| **Language** | TypeScript | 7.x | Strict Mode via Astro preset |
 | **Styling** | Vanilla CSS | Native | CSS nesting, oklch(), custom properties, no Tailwind |
 | **CSS Minification** | LightningCSS | latest | Via Vite integration |
 | **Fonts** | Local (via @dstn/fli) | latest | GDPR-compliant, self-hosted Lexend |
 | **Icons** | Inline SVGs | — | No external icon library |
 | **Contact** | Own mail relay | — | JSON POST to contact.yinside.de (repo dstN/kontakt-relay) |
-| **AI Skills** | impeccable (pbakaus) | latest | Design language skill installed via `npx skills add` |
+| **Screenshots** | Playwright + sharp | latest | `scripts/shots.mjs` captures the project shots, `scripts/verify-shots.mjs` checks them |
 | **Deployment** | GitHub Pages | — | `dist/` output via GitHub Actions |
 
 ---
@@ -30,15 +30,15 @@ JavaScript is only added via <script> tags for interactive islands.
 
 Interactive components (have <script> tags):
 ✅ Navigation (scroll spy, mobile menu, theme toggle)
-✅ HeroSection (role crossfade, email obfuscation)
+✅ HeroSection (role typewriter, email obfuscation)
 ✅ ContactSection (form validation, submission to the mail relay)
 ✅ Footer (legal modal open/close)
+✅ ResumeSection (timeline scroll hint)
 
 Static components (zero JS):
-✅ AboutSection (static markup)
 ✅ ProjectsSection (static markup)
+✅ StudioSection (static markup)
 ✅ SkillsSection (static markup)
-✅ ResumeSection (static markup)
 ```
 
 ### Component Pattern
@@ -185,31 +185,41 @@ src/
 │   └── BaseLayout.astro         # Root HTML, meta, font preloads, CSS imports
 ├── components/
 │   ├── Navigation.astro         # Fixed nav + scroll spy + mobile menu + theme toggle
-│   ├── HeroSection.astro        # Name + role + description + CTAs + social
-│   ├── AboutSection.astro       # Profile image + bio text
-│   ├── ProjectsSection.astro    # Project showcase (6 projects)
-│   ├── SkillsSection.astro      # Tech stack display
-│   ├── ResumeSection.astro      # Work experience timeline
+│   ├── HeroSection.astro        # Name + role + profile image + bio + social
+│   ├── ProjectsSection.astro    # Selected work: featured case studies + shipped list
+│   ├── ProjectShot.astro        # Screenshot of a project (themes and sizes from shots.json)
+│   ├── ProjectLinks.astro       # Live / Source / npm links of a project
+│   ├── StudioSection.astro      # rntm, the part-time self-employment
+│   ├── SkillsSection.astro      # Tech stack as a spec sheet
+│   ├── ResumeSection.astro      # Work experience, horizontal strip
 │   ├── ContactSection.astro     # Contact form + info
 │   └── Footer.astro             # Footer + legal modal
+├── data/
+│   ├── projects.ts              # Single source of truth for all projects
+│   ├── shots.json               # Which screenshots exist (written by scripts/shots.mjs)
+│   └── snippets.ts              # Code snippets shown on /work
 ├── styles/
 │   ├── global.css               # Design tokens + PCB palette
 │   ├── animations.css           # Keyframes + reduced-motion
 │   └── components.css           # Component styles
 └── pages/
-    └── index.astro              # Single-page assembly
+    ├── index.astro              # Home: hero, work, rntm, stack, experience, contact
+    └── work.astro               # /work: the full project index
+
+scripts/
+├── shots.mjs                    # Captures the project screenshots
+└── verify-shots.mjs             # Checks that every referenced shot exists
 
 public/
 ├── fonts/
 │   └── lexend/                  # Self-hosted (via @dstn/fli)
 ├── images/
-│   └── dustin-profile.webp
-├── logo.svg
-├── manifest.json
+│   ├── dustin-profile.webp
+│   └── work/                    # Project screenshots
+├── favicon.svg, favicon.ico, favicon-96x96.png, apple-touch-icon.png
+├── site.webmanifest
 ├── web-app-manifest-192x192.png
 └── web-app-manifest-512x512.png
-
-.agents/skills/impeccable/       # Design language skill
 ```
 
 ---
@@ -224,14 +234,14 @@ public/
 | Lighthouse SEO | 100 |
 | Build Time | < 2s |
 | JS Shipped | Only interactive islands (~5KB total) |
-| External Requests | Zero (fonts, icons all self-hosted) |
+| External Requests | Zero on page load (fonts, icons all self-hosted); the contact form posts to the own relay |
 
 ### Rules
 
 - Zero external CDN requests (GDPR compliance)
 - Profile image: `loading="eager"`, `decoding="async"`
 - All other images: `loading="lazy"`
-- Font preloading for critical weights (400, 700)
+- Font preloading for all four weights (400, 500, 600, 700)
 - `font-display: swap` on all @font-face
 
 ---
@@ -277,6 +287,6 @@ docs: Dokumentation
 
 ---
 
-> **Letzte Aktualisierung:** Juni 2026
+> **Letzte Aktualisierung:** Dezember 2026
 > **Maintainer:** Dustin
-> **Stack-Migration:** Next.js 16 → Astro 6.4 (Juni 2026)
+> **Stack-Migration:** Next.js 16 → Astro 6.4 (Juni 2026), seitdem auf Astro 7
