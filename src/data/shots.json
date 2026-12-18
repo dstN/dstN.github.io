@@ -81,20 +81,6 @@
       }
     }
   },
-  "footyguess": {
-    "singleTheme": true,
-    "frames": {
-      "game": {
-        "dark": {
-          "thumb": {
-            "file": "footyguess-game-dark-thumb.webp",
-            "width": 640,
-            "height": 400
-          }
-        }
-      }
-    }
-  },
   "gourmerge": {
     "singleTheme": false,
     "frames": {

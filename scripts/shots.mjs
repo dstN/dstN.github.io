@@ -114,13 +114,6 @@ const SITES = [
     ],
   },
   {
-    slug: "footyguess",
-    base: "https://footyguess.yinside.de",
-    // Nuxt UI colorMode is disabled in this app: single theme by design.
-    singleTheme: true,
-    frames: [{ name: "game", path: "/" }],
-  },
-  {
     slug: "vsgraph",
     base: "https://vsgraph.de",
     theme: (mode) => ({ theme: mode }),

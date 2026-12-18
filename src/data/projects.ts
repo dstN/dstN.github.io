@@ -130,20 +130,6 @@ export const projects: Project[] = [
 
   // ─── Shipped ─────────────────────────────────────────────────────────────
   {
-    slug: "footyguess",
-    name: "footyguess",
-    tier: "shipped",
-    category: "web",
-    pitch: "Guess the footballer from progressively revealed career stats, transfers and nationality.",
-    proof: "An autonomous batch scraper with differential updates keeps the SQLite database filled with real career data.",
-    stack: ["Nuxt 4", "better-sqlite3", "Valibot"],
-    links: { live: "https://footyguess.yinside.de" },
-    shot: {
-      frame: "game",
-      alt: "footyguess game view with a player card and revealed clues",
-    },
-  },
-  {
     slug: "vsgraph",
     name: "VSGraph",
     tier: "shipped",
