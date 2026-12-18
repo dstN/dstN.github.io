@@ -69,7 +69,7 @@ export const projects: Project[] = [
     proof:
       "Full GDPR self-service built on a GitHub-style ghost tombstone account, so hard-deleting a user never breaks referential integrity.",
     stack: ["Nuxt 4.7", "Vue 3.5", "Drizzle ORM", "MySQL 8.4", "TipTap 3", "Playwright"],
-    links: { live: "https://gourmerge.de" },
+    links: { live: "https://gourmerge.de", source: "https://github.com/dstN/GourMerge" },
     shot: {
       frame: "recipe",
       alt: "GourMerge recipe page showing a recipe with its branch and commit history controls",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     proof:
       "Audited against WCAG 2.2 AAA, the strictest level, via automated axe-core scans across every route, theme and viewport.",
     stack: ["SvelteKit 3", "Svelte 5 Runes", "Dexie 4", "IndexedDB + OPFS", "axe-core", "PWA"],
-    links: { live: "https://bewerby.de" },
+    links: { live: "https://bewerby.de", source: "https://github.com/dstN/bewerby" },
     shot: {
       frame: "board",
       alt: "bewerby application board with its Kanban columns",
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     pitch: "Interactive dashboard for German domestic intelligence statistics on politically motivated crime.",
     proof: "Turns a dense government PDF report into a public dashboard you can search and compare across years.",
     stack: ["Next.js 16", "React 19", "Recharts 3", "SSG"],
-    links: { live: "https://vsgraph.de" },
+    links: { live: "https://vsgraph.de", source: "https://github.com/dstN/vsgraph" },
     shot: {
       frame: "dashboard",
       alt: "VSGraph dashboard charting politically motivated crime statistics over time",
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     proof:
       "The whole archive is unzipped, parsed and searched in the browser, so personal data never reaches a server.",
     stack: ["Vue 3", "Vite 8", "zip.js", "Tailwind CSS 4", "vue-i18n"],
-    links: { live: "https://twittrarchivr.vercel.app" },
+    links: { live: "https://twittrarchivr.vercel.app", source: "https://github.com/dstN/twitterArchiver" },
     shot: {
       frame: "home",
       alt: "Twittr Archivr interface for browsing an imported Twitter archive",
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     proof:
       "A unit test forbids every px value in the source, so no px value can slip into the golden-ratio rem scale.",
     stack: ["CSS Layers", "oklch()", "Container Queries", "@scope"],
-    links: { live: "https://remcss.vercel.app", npm: "https://www.npmjs.com/package/@dstn/remcss" },
+    links: { live: "https://remcss.vercel.app", source: "https://github.com/dstN/remCSS", npm: "https://www.npmjs.com/package/@dstn/remcss" },
     shot: {
       frame: "docs",
       alt: "remCSS documentation site showing the framework's type scale",
@@ -216,7 +216,7 @@ export const projects: Project[] = [
     proof:
       "Detects the framework, picks the target directory, writes atomically and rolls back on failure. This site uses it as a real dependency.",
     stack: ["TypeScript", "tsup", "@clack/prompts", "fonteditor-core"],
-    links: { npm: "https://www.npmjs.com/package/@dstn/fli" },
+    links: { source: "https://github.com/dstN/fli", npm: "https://www.npmjs.com/package/@dstn/fli" },
   },
   {
     slug: "axie",
@@ -249,7 +249,7 @@ export const projects: Project[] = [
     pitch: "Offline camera-OCR scanner that identifies producers from EU food approval numbers.",
     proof: "The full lookup database of roughly 16,000 entries ships inside the app, so scanning works offline.",
     stack: ["Ionic 8", "Vue 3", "Capacitor 8", "Fastify 5", "SQLite", "Turborepo"],
-    links: {},
+    links: { source: "https://github.com/dstN/scaNLand" },
   },
   {
     slug: "worldcoup",
@@ -271,7 +271,7 @@ export const projects: Project[] = [
     pitch: "Scans Spotify playlists and surfaces documented controversies about the artists, with verified sources.",
     proof: "Gemini handles both live web research and cost-efficient batch processing across many artists at once.",
     stack: ["Svelte 5", "FastAPI", "SQLAlchemy 2.0", "Google Gemini"],
-    links: {},
+    links: { source: "https://github.com/dstN/spotifyscandals" },
   },
   {
     slug: "mainstreet40",
@@ -325,7 +325,7 @@ export const projects: Project[] = [
     proof:
       "Cloud LLMs write and translate; speech synthesis, WhisperX subtitles and NVENC rendering run locally on one GPU with 8 GB of VRAM.",
     stack: ["Python 3.12", "FastAPI", "Claude", "Gemini", "WhisperX", "ffmpeg", "Docker"],
-    links: {},
+    links: { source: "https://github.com/dstN/videomaker" },
   },
   {
     slug: "schlafcast",
