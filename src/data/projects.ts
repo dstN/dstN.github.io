@@ -358,7 +358,7 @@ export const projects: Project[] = [
     tier: "index",
     category: "tools",
     pitch:
-      "Shared mail relay behind the contact forms of my sites, this one included: one PHP endpoint takes JSON, checks the origin against an allowlist and sends by SMTP. It stores nothing.",
+      "Shared mail relay behind the contact forms of my sites, this one included: one PHP endpoint takes JSON, checks the origin against an allowlist and sends by SMTP. It does not store the messages.",
     proof:
       "Rate limiting works on two levels without a database: per visitor, with IPv6 counted per /64, and per site.",
     stack: ["PHP 8", "PHPMailer 7"],
